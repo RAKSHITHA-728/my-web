@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRAFTSTUDIO | Bespoke Websites for Growing Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0f131d;
+    --surface: #171b26;
+    --surface-2: #1c1f2a;
+    --surface-3: #262a35;
+    --border: #313540;
+    --text: #dfe2f1;
+    --muted: #c3c6d7;
+    --subtle: #8d90a0;
+    --lime: #abd600;
+    --lime-bright: #ccff00;
+    --blue: #2563eb;
+    --blue-soft: #b4c5ff;
+    --wa: #25d366;
+    --display: 'Syne', system-ui, sans-serif;
+    --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --label: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap { max-width: 1184px; margin: 0 auto; padding: 0 48px; position: relative; }
+  .section { position: relative; padding: 96px 0; overflow: hidden; }
+  .glow {
+    position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; z-index: 0;
+  }
+
+  .eyebrow {
+    display: inline-block; font-family: var(--label); font-weight: 700; font-size: 11px;
+    letter-spacing: .55px; text-transform: uppercase; color: var(--muted);
+    background: var(--surface-3); padding: 5px 12px; border-radius: 9999px; margin-bottom: 20px;
+  }
+  .h1 { font-family: var(--display); font-weight: 800; font-size: 72px; line-height: 1.05; letter-spacing: -1.5px; }
+  .h2 { font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 1.1; letter-spacing: -.8px; }
+  .h3 { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.25; }
+  .lead { color: var(--muted); font-size: 18px; line-height: 1.6; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--lime-bright); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: .5px;
+    padding: 14px 24px; border-radius: 9999px; border: none; cursor: pointer;
+    transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--blue); color: #eeefff; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: var(--surface-3); color: var(--text); }
+  .btn-secondary:hover { background: #343944; }
+  .btn-lime { background: var(--lime); color: #060911; }
+  .btn-wa { background: var(--wa); color: #05210f; }
+  .btn-lg { padding: 18px 30px; font-size: 14px; }
+  .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--label); font-weight: 700;
+    font-size: 11px; letter-spacing: .55px; text-transform: uppercase; color: var(--text);
+    background: rgba(38,42,53,.8); padding: 6px 16px; border-radius: 9999px; white-space: nowrap;
+  }
+  .pill-lime { background: var(--lime-bright); color: #060911; padding: 4px 12px; font-size: 13px; letter-spacing: .5px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lime-bright); position: relative; flex-shrink: 0; }
+  .dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--lime-bright);
+    opacity: .75; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite;
+  }
+  @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,.25);
+  }
+
+  /* ---------- Section 1: Hero ---------- */
+  .hero { padding-top: 48px; padding-bottom: 96px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
+  .badge-group {
+    display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 9999px;
+    background: rgba(30,41,59,.9); backdrop-filter: blur(12px); border: 1px solid var(--border);
+  }
+  .hero-center { text-align: center; }
+  .hero h1 { margin: 0 auto; max-width: 900px; }
+  .hero h1 .accent { display: block; }
+  .hero .sub { max-width: 768px; margin: 28px auto 0; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+  .quick-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 32px; color: var(--muted); font-family: var(--label); font-size: 14px; }
+  .quick-link:hover { color: var(--text); }
+
+  .showcase { margin-top: 72px; position: relative; }
+  .bento { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; }
+  .mock {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); display: flex; flex-direction: column;
+  }
+  .mock-chrome {
+    display: flex; align-items: center; gap: 8px; padding: 14px 16px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-chrome .light { width: 12px; height: 12px; border-radius: 50%; }
+  .mock-chrome .url {
+    margin-left: 16px; flex: 1; max-width: 300px; font-family: var(--label); font-size: 12px; color: var(--subtle);
+    background: var(--surface-3); padding: 5px 12px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mock-canvas { position: relative; flex: 1; min-height: 300px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .mock-canvas .tag {
+    align-self: flex-start; font-family: var(--label); font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; background: var(--lime-bright); color: #060911; padding: 4px 10px; border-radius: 9999px; margin-bottom: 12px;
+  }
+  .mock-canvas h3 { font-family: var(--display); font-size: 30px; line-height: 1.1; margin-bottom: 10px; }
+  .mock-canvas p { color: var(--muted); font-size: 14px; max-width: 420px; }
+  .mock-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .mock-actions span { font-family: var(--label); font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 9999px; }
+  .mock-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px;
+    border-top: 1px solid var(--border); font-family: var(--label); font-size: 12px; color: var(--muted); flex-wrap: wrap;
+  }
+  .m1 { background: linear-gradient(135deg, #3b1d0f 0%, #1c1f2a 60%); }
+  .m1 .mock-actions span:first-child { background: var(--blue); color: #fff; }
+  .m1 .mock-actions span:last-child { background: var(--surface-3); }
+  .m2 { background: linear-gradient(160deg, #0d2b3a 0%, #1c1f2a 70%); }
+  .m2 .mock-actions span { background: var(--surface-3); }
+  .m3 { background: linear-gradient(200deg, #1f2a10 0%, #171b26 70%); }
+  .m4 { background: linear-gradient(120deg, #241a2e 0%, #171b26 70%); grid-column: 1 / -1; }
+  .m4 .mock-canvas { min-height: 260px; }
+  .m3 .mock-canvas, .m2 .mock-canvas { min-height: 280px; }
+  .card-small { font-family: var(--label); font-size: 12px; color: var(--muted); }
+  .mock-stat { font-family: var(--label); font-size: 12px; color: var(--lime-bright); font-weight: 700; }
+  .mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .mock-grid div { height: 44px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; }
+
+  .micro-bar {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px;
+    padding: 14px 24px; border-radius: 12px; background: rgba(23,27,38,.7); border: 1px solid var(--border);
+    font-family: var(--label); font-size: 13px; color: var(--muted);
+  }
+  .micro-bar span { display: inline-flex; align-items: center; gap: 8px; }
+  .micro-bar b { color: var(--text); font-weight: 700; }
+
+  /* ---------- Section 2: Clients, pillars, industries ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .stat-big { font-family: var(--display); font-weight: 800; font-size: 96px; line-height: .95; letter-spacing: -2px; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+  .stat-row > div { padding: 0 20px; border-left: 1px solid var(--border); }
+  .stat-row > div:first-child { border-left: none; padding-left: 0; }
+  .stat-row .num { font-family: var(--display); font-weight: 700; font-size: 34px; color: var(--text); }
+  .stat-row .lbl { font-family: var(--label); font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+  .pillar { padding: 40px; }
+  .pillar .num { font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 1px; color: var(--lime); }
+  .pillar .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-3); display: grid; place-items: center; color: var(--lime); font-size: 20px; }
+  .pillar h3 { margin: 18px 0 10px; }
+  .pillar p { color: var(--muted); }
+  .pillar-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+  .chips { margin-top: 64px; text-align: center; }
+  .chip-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+  .chip {
+    font-family: var(--label); font-size: 14px; font-weight: 500; color: var(--text);
+    background: var(--surface-2); border: 1px solid var(--border); padding: 9px 18px; border-radius: 9999px;
+  }
+
+  /* ---------- Section 3: Intake form ---------- */
+  .intake { text-align: center; }
+  .intake .lead { max-width: 640px; margin: 20px auto 0; }
+  .form-card { margin: 56px auto 0; max-width: 896px; padding: 64px; text-align: left; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field label { display: flex; align-items: center; gap: 8px; font-family: var(--label); font-weight: 700; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .field input {
+    width: 100%; font-family: var(--body); font-size: 15px; color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input::placeholder { color: var(--subtle); }
+  .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.25); }
+  .field.full { grid-column: 1 / -1; }
+  .phone-wrap { display: flex; gap: 0; }
+  .phone-code {
+    flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: var(--surface-3);
+    border: 1px solid var(--border); border-right: none; border-radius: 12px 0 0 12px;
+    font-family: var(--label); font-size: 14px; color: var(--text);
+  }
+  .phone-wrap input { border-radius: 0 12px 12px 0; }
+  .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 32px; }
+  .form-actions .btn { min-width: 320px; }
+  .form-note { font-family: var(--label); font-size: 13px; color: var(--muted); }
+  .form-note a { color: var(--wa); font-weight: 700; }
+  .status { margin-top: 20px; padding: 14px 18px; border-radius: 12px; font-size: 14px; display: none; }
+  .status.ok { display: block; background: rgba(37,211,102,.12); color: #7ef0a8; border: 1px solid rgba(37,211,102,.3); }
+  .status.err { display: block; background: rgba(255,95,86,.12); color: #ffb3ad; border: 1px solid rgba(255,95,86,.3); }
+  .sync-note { margin-top: 24px; font-family: var(--label); font-size: 13px; color: var(--subtle); display: inline-flex; gap: 8px; align-items: center; }
+
+  /* ---------- Section 4: Pricing ---------- */
+  .pricing-head { text-align: center; }
+  .pricing-head .h2 { margin-top: 4px; }
+  .price-anchor { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 28px; font-family: var(--label); color: var(--muted); }
+  .price-anchor b { font-family: var(--display); font-size: 40px; color: var(--text); }
+  .delivery-banner {
+    margin-top: 48px; display: flex; align-items: center; gap: 24px; padding: 28px 32px; border-radius: 16px;
+    background: linear-gradient(90deg, rgba(171,214,0,.12), rgba(37,99,235,.10)); border: 1px solid var(--border);
+  }
+  .delivery-banner .ico { width: 56px; height: 56px; border-radius: 14px; background: var(--lime-bright); color: #060911; display: grid; place-items: center; font-size: 26px; flex-shrink: 0; }
+  .delivery-banner h4 { font-family: var(--display); font-size: 20px; }
+  .delivery-banner p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .delivery-banner .tag { margin-left: auto; font-family: var(--label); font-size: 12px; font-weight: 700; color: var(--lime); white-space: nowrap; }
+
+  .packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; align-items: stretch; }
+  .pkg { padding: 40px; display: flex; flex-direction: column; position: relative; }
+  .pkg.featured { border-color: var(--lime); transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(171,214,0,.18); }
+  .pkg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pkg-tag { font-family: var(--label); font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--subtle); }
+  .pkg-badge { font-family: var(--label); font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; background: var(--surface-3); padding: 6px 10px; border-radius: 6px; color: var(--text); white-space: nowrap; }
+  .pkg-badge.lime { background: var(--lime); color: #060911; }
+  .pkg h3 { margin-top: 18px; font-size: 26px; }
+  .pkg .desc { color: var(--muted); font-size: 14px; margin-top: 12px; min-height: 66px; }
+  .pkg .price-label { margin-top: 24px; font-family: var(--label); font-size: 12px; color: var(--subtle); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+  .pkg .price { font-family: var(--display); font-weight: 800; font-size: 44px; margin-top: 6px; }
+  .pkg .price small { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); }
+  .features { list-style: none; margin: 28px 0 32px; display: grid; gap: 14px; flex: 1; }
+  .features li { display: flex; gap: 12px; font-size: 14px; color: var(--muted); align-items: flex-start; }
+  .features li::before { content: "✓"; color: var(--lime); font-weight: 700; flex-shrink: 0; }
+  .pkg .btn { width: 100%; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { background: var(--surface-3); }
+
+  .advance { margin-top: 64px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .advance h3 { font-size: 26px; }
+  .advance p { color: var(--muted); font-size: 15px; margin-top: 12px; }
+  .methods { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .methods span { font-family: var(--label); font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; background: var(--surface-3); padding: 6px 12px; border-radius: 6px; }
+  .advance-cta { display: flex; flex-direction: column; gap: 14px; }
+  .advance-cta .btn { width: 100%; }
+
+  /* ---------- Section 5: Testimonials ---------- */
+  .testi-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .testi-head .h2 { margin-top: 4px; }
+  .rating { font-family: var(--label); font-size: 13px; color: var(--muted); display: inline-flex; gap: 10px; align-items: center; margin-top: 16px; }
+  .stars { color: #ffbd2e; letter-spacing: 2px; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .review { padding: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .review-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .review-top .stars { font-size: 13px; }
+  .verified { font-family: var(--label); font-size: 11px; font-weight: 700; color: var(--lime); background: rgba(171,214,0,.1); padding: 5px 10px; border-radius: 9999px; }
+  .quote { font-size: 17px; line-height: 1.6; color: var(--text); }
+  .who { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-3); display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: var(--lime); flex-shrink: 0; }
+  .who h5 { font-family: var(--display); font-size: 16px; }
+  .who p { font-size: 13px; color: var(--muted); }
+  .result { margin-left: auto; font-family: var(--label); font-size: 12px; font-weight: 700; color: var(--lime-bright); text-align: right; white-space: nowrap; }
+
+  /* ---------- Section 6: FAQ ---------- */
+  .faq-head { text-align: center; }
+  .faq-head .h2 { margin-top: 4px; }
+  .faq-list { max-width: 896px; margin: 56px auto 0; display: grid; gap: 12px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .faq-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left;
+    background: none; border: none; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 17px;
+    padding: 22px 24px; cursor: pointer;
+  }
+  .faq-btn .chev { color: var(--subtle); transition: transform .2s ease; flex-shrink: 0; }
+  .faq-item.open .chev { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+  .faq-a div { padding: 0 24px 22px; color: var(--muted); font-size: 15px; }
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  /* ---------- Section 7: Final CTA & footer ---------- */
+  .final { text-align: center; padding-bottom: 72px; }
+  .final .h2 { font-size: 64px; max-width: 900px; margin: 0 auto; }
+  .final .h2 .accent { display: block; }
+  .final .lead { max-width: 640px; margin: 24px auto 0; }
+  .final .cta-row { margin-top: 40px; }
+  .footer { border-top: 1px solid var(--border); padding: 56px 0 40px; background: #0a0e18; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.3px; }
+  .footer p { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 360px; }
+  .footer h6 { font-family: var(--label); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--subtle); margin-bottom: 14px; }
+  .footer ul { list-style: none; display: grid; gap: 10px; }
+  .footer ul a { color: var(--muted); font-size: 14px; }
+  .footer ul a:hover { color: var(--text); }
+  .socials { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 40px; font-family: var(--label); font-size: 13px; color: var(--muted); }
+  .socials a:hover { color: var(--text); }
+  .copyright { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font-family: var(--label); font-size: 12px; color: var(--subtle); text-align: center; }
+
+  .floating-wa {
+    position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--wa); color: #05210f; display: grid; place-items: center; box-shadow: 0 10px 25px rgba(0,0,0,.4);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .wrap { padding: 0 32px; }
+    .h1 { font-size: 60px; }
+    .h2 { font-size: 40px; }
+  }
+  @media (max-width: 900px) {
+    .section { padding: 72px 0; }
+    .h1 { font-size: 46px; }
+    .h2 { font-size: 36px; }
+    .final .h2 { font-size: 46px; }
+    .bento, .split, .pillars, .packages, .testi-grid, .advance, .footer-grid { grid-template-columns: 1fr; }
+    .m4 { grid-column: auto; }
+    .pkg.featured { transform: none; }
+    .stat-big { font-size: 72px; }
+    .delivery-banner { flex-wrap: wrap; }
+    .delivery-banner .tag { margin-left: 0; }
+    .form-card { padding: 40px 28px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .section { padding: 56px 0; }
+    .hero { padding-top: 24px; }
+    .h1 { font-size: 38px; }
+    .h2 { font-size: 30px; }
+    .final .h2 { font-size: 34px; }
+    .lead { font-size: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-actions .btn { min-width: 0; width: 100%; }
+    .pkg, .review, .pillar, .advance { padding: 28px; }
+    .stat-row { grid-template-columns: 1fr; gap: 20px; }
+    .stat-row > div { border-left: none; padding: 0; }
+    .mock-canvas h3 { font-size: 24px; }
+    .mock-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-row .btn { width: 100%; }
+    .micro-bar { flex-direction: column; }
+    .faq-btn { font-size: 15px; padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SECTION 1: HERO ============ -->
+<section class="section hero" id="top">
+  <div class="glow" style="width:700px;height:450px;left:50%;transform:translateX(-50%);top:-128px;background:radial-gradient(circle, rgba(37,99,235,.22), rgba(171,214,0,.08) 60%, transparent 75%);"></div>
+  <div class="glow" style="width:384px;height:383px;right:-96px;top:360px;background:rgba(93,118,0,.18);"></div>
+
+  <div class="wrap">
+    <div class="badges">
+      <div class="badge-group">
+        <span class="pill" style="background:transparent;padding:4px 12px;">STARTING AT</span>
+        <span class="pill pill-lime">₹4,999</span>
+      </div>
+      <span class="pill" style="background:rgba(38,42,53,.8);"><span class="dot"></span>⚡ 48-HOUR WEBSITE DELIVERY</span>
+      <span class="pill" style="background:rgba(38,42,53,.8);">&lt;/&gt; Instant UPI &amp; Razorpay Ready</span>
+    </div>
+
+    <div class="hero-center">
+      <h1 class="h1">Good Businesses <span class="accent">Great Websites.</span></h1>
+      <p class="lead sub">We design and engineer bespoke, high-converting websites from scratch for ambitious businesses, retail shops, clinics, restaurants, startups, real estate, and creators worldwide.</p>
+
+      <div class="cta-row">
+        <a href="#intake" class="btn btn-primary btn-lg">Build My Website →</a>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">💬 Chat on WhatsApp</a>
+      </div>
+
+      <a href="#showcase" class="quick-link">View Recent Client Websites <span>↓</span></a>
+    </div>
+
+    <!-- Showcase: overlapping art-directed mockups -->
+    <div class="showcase" id="showcase">
+      <div class="bento">
+        <article class="mock m1">
+          <div class="mock-chrome">
+            <span class="light" style="background:#ff5f56;"></span><span class="light" style="background:#ffbd2e;"></span><span class="light" style="background:#27c93f;"></span>
+            <span class="url">kinetic.studio/preview/laura-bistro</span>
+          </div>
+          <div class="mock-canvas">
+            <span class="tag">Fine Dining Bistro</span>
+            <h3>Wine Cellar &amp; Seasonal Menus</h3>
+            <p>Handcrafted reservations flow, seasonal degustation menus, and zero third-party commissions.</p>
+            <div class="mock-actions"><span>Reserve Table (Instant)</span><span>View Tasting Menu</span></div>
+          </div>
+          <div class="mock-foot"><span>Live Demo</span><span class="mock-stat">Delivered in 42 hrs</span></div>
+        </article>
+
+        <article class="mock m2">
+          <div class="mock-chrome">
+            <span class="light" style="background:#ff5f56;"></span><span class="light" style="background:#ffbd2e;"></span><span class="light" style="background:#27c93f;"></span>
+            <span class="url">apexdental.co.in</span>
+          </div>
+          <div class="mock-canvas">
+            <span class="tag">Healthcare Clinic</span>
+            <h3>Apex Aesthetic Dental Care</h3>
+            <p>Full patient intake system with slot scheduling, WhatsApp appointment reminders, and doctor portfolio.</p>
+            <div class="mock-actions"><span>● Book in 60s</span><span>Next Available Slot: Today, 4:30 PM</span></div>
+          </div>
+          <div class="mock-foot"><span>Live Demo</span><span class="mock-stat">Book in 60s</span></div>
+        </article>
+
+        <article class="mock m3">
+          <div class="mock-chrome">
+            <span class="light" style="background:#ff5f56;"></span><span class="light" style="background:#ffbd2e;"></span><span class="light" style="background:#27c93f;"></span>
+            <span class="url">nordic-minimal.shop</span>
+          </div>
+          <div class="mock-canvas">
+            <span class="tag">E-Commerce Architecture</span>
+            <h3>Nordic Studio Apparel</h3>
+            <p>Heavyweight Boxy Hoodie · Carbon Black · Size L · ₹3,400</p>
+            <div class="mock-grid"><div></div><div></div><div></div><div></div></div>
+          </div>
+          <div class="mock-foot"><span>Cart (3)</span><span class="mock-stat">100% Conversion Boost</span></div>
+        </article>
+
+        <article class="mock m4">
+          <div class="mock-chrome">
+            <span class="light" style="background:#ff5f56;"></span><span class="light" style="background:#ffbd2e;"></span><span class="light" style="background:#27c93f;"></span>
+            <span class="url">vanguardheights.luxury</span>
+          </div>
+          <div class="mock-canvas">
+            <span class="tag">Premium Real Estate</span>
+            <h3>Vanguard Heights &amp; Residences</h3>
+            <p>Floor plans interactive viewer, downloadable brochures, and direct broker WhatsApp routing.</p>
+            <div class="mock-actions"><span>Download Master Plan</span><span>Schedule Site Tour</span></div>
+          </div>
+          <div class="mock-foot"><span>Ultra HD Virtual Tour</span><span class="mock-stat">₹14.2 Cr Inquiries Generated</span></div>
+        </article>
+      </div>
+
+      <div class="micro-bar">
+        <span><b>₹14.2 Cr</b> Inquiries Generated</span>
+        <span><b>98+</b> Google Lighthouse Score</span>
+        <span>Engineered for First-Page SEO</span>
+        <span>Free SSL &amp; Cloudflare CDN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: CLIENTS, PILLARS, INDUSTRIES ============ -->
+<section class="section" style="background:#0f131d;">
+  <div class="glow" style="width:384px;height:384px;left:-160px;top:446px;background:rgba(37,99,235,.12);"></div>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Proven Track Record</span>
+        <div class="stat-big accent">369+</div>
+        <div class="h3" style="margin-top:6px;letter-spacing:1px;text-transform:uppercase;font-size:20px;">Clients Worked With</div>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:12px;">Trusted to bring businesses, brands, and ideas online. From bustling high-street retail shops and specialized medical clinics to fast-scaling tech startups and influential creator personal brands.</p>
+        <div class="stat-row">
+          <div><div class="num">48 Hours</div><div class="lbl">Target turnaround delivery</div></div>
+          <div><div class="num">99.4%</div><div class="lbl">Client satisfaction rate</div></div>
+          <div><div class="num">14+</div><div class="lbl">Countries reached</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="card pillar">
+        <div class="pillar-top"><span class="num">01</span><span class="icon">✎</span></div>
+        <h3>Custom Website Projects</h3>
+        <p>Zero prefabricated generic themes. Every element is written from scratch to match your specific brand positioning, conversion goals, and customer flow.</p>
+      </article>
+      <article class="card pillar">
+        <div class="pillar-top"><span class="num">02</span><span class="icon">◫</span></div>
+        <h3>Multiple Business Categories</h3>
+        <p>Deep industry-tested patterns for E-commerce, healthcare, luxury real estate, dining, education, and professional consulting services.</p>
+      </article>
+      <article class="card pillar">
+        <div class="pillar-top"><span class="num">03</span><span class="icon">⚙</span></div>
+        <h3>Full-Stack Website Solutions</h3>
+        <p>From laser-focused landing pages to custom booking engines, client appointment systems, CRM hooks, and interactive member portals.</p>
+      </article>
+      <article class="card pillar">
+        <div class="pillar-top"><span class="num">04</span><span class="icon">⚡</span></div>
+        <h3>48-Hour Turnaround Target</h3>
+        <p>Rapid execution without cutting corners on design craft. Agile workflow sprints that transform your brief into an operational live website in days, not months.</p>
+      </article>
+    </div>
+
+    <div class="chips">
+      <span class="eyebrow">Industries We Serve</span>
+      <div class="chip-cloud">
+        <span class="chip">Real Estate Agencies</span>
+        <span class="chip">E-Commerce Boutiques</span>
+        <span class="chip">Pharmacies</span>
+        <span class="chip">Car Dealerships</span>
+        <span class="chip">Law Firms</span>
+        <span class="chip">Fitness Studios</span>
+        <span class="chip">B2B SaaS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: DIRECT PROJECT INTAKE (FORM) ============ -->
+<section class="section intake" id="intake" style="background:#0f131d;">
+  <div class="wrap">
+    <span class="eyebrow">Direct Project Intake</span>
+    <h2 class="h2">Start Your Project <span class="accent">Together.</span></h2>
+    <p class="lead">Share your name and contact details. We'll review your requirements and get in touch within a few hours to discuss design, structure, and next steps.</p>
+
+    <div class="card form-card">
+      <form id="intakeForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">👤 Full Name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Vikram Malhotra" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">✉ Email Address</label>
+            <input id="email" name="email" type="email" placeholder="vikram@brand.com" autocomplete="email" required />
+          </div>
+          <div class="field full">
+            <label for="phone">📞 Phone Number</label>
+            <div class="phone-wrap">
+              <span class="phone-code">🇮🇳 +91</span>
+              <input id="phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Submit Project Enquiry →</button>
+          <p class="form-note">⚡ Instant WhatsApp Trigger · Prefer to talk directly? <a href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat on WhatsApp →</a></p>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+      <div class="sync-note">✓ Ready for automated Google Sheets sync upon submission</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: PRICING & PACKAGES ============ -->
+<section class="section" id="pricing" style="background:#0f131d;">
+  <div class="glow" style="width:700px;height:300px;left:50%;transform:translateX(-50%);top:0;background:rgba(171,214,0,.06);"></div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="pricing-head">
+      <span class="eyebrow">Transparent Pricing Philosophy</span>
+      <h2 class="h2">Professional Websites.<br /><span class="accent">Honest Starting Prices.</span></h2>
+      <div class="price-anchor"><span>STARTING AT</span><b>₹4,999</b><span>/ project</span></div>
+      <p class="lead" style="max-width:760px;margin:20px auto 0;font-size:16px;">Every website is unique. Pricing is tailored transparently based on your business model, number of pages, custom features, integrations, and project scope — with zero hidden surprises.</p>
+    </div>
+
+    <div class="delivery-banner">
+      <div class="ico">⚡</div>
+      <div>
+        <h4>48-Hour Website Delivery</h4>
+        <p>From brief to launch, we work tirelessly towards delivering your complete website within 48 hours. Timelines may vary according to scope complexity, custom features, and asset availability.</p>
+      </div>
+      <span class="tag">Standard Target →</span>
+    </div>
+
+    <div class="packages">
+      <!-- Package 1 -->
+      <article class="card pkg">
+        <div class="pkg-top"><span class="pkg-tag">Package 01 · Quick Launch</span></div>
+        <h3>Starter Showcase</h3>
+        <p class="desc">Perfect for new ventures, creator portfolios, personal branding, or rapid single-page business presence.</p>
+        <div class="price-label">One-time investment</div>
+        <div class="price">₹4,999</div>
+        <ul class="features">
+          <li>High-impact single-page responsive landing</li>
+          <li>WhatsApp chat concierge integration</li>
+          <li>Fast 48-hour delivery target</li>
+        </ul>
+        <a href="#intake" class="btn btn-outline">Choose Starter →</a>
+      </article>
+
+      <!-- Package 2 (Featured) -->
+      <article class="card pkg featured">
+        <div class="pkg-top"><span class="pkg-tag">Package 02 · Multi-Page</span><span class="pkg-badge lime">Most Popular for Clinics</span></div>
+        <h3>Growth Business</h3>
+        <p class="desc">Complete digital presence for clinics, restaurants, retail shops, law firms, and growing service firms.</p>
+        <div class="price-label">Custom tailored scope</div>
+        <div class="price">Custom <small>Quote</small></div>
+        <ul class="features">
+          <li>4 to 7 custom pages (Menu, Team, Services, About)</li>
+          <li>Interactive appointment / booking inquiry engine</li>
+          <li>Automated Google Sheets lead capture</li>
+          <li>Fast 48-hour delivery sprint target</li>
+          <li>Speed optimized (95+ score guaranteed)</li>
+        </ul>
+        <a href="#intake" class="btn btn-lime">Get Growth Quote →</a>
+      </article>
+
+      <!-- Package 3 -->
+      <article class="card pkg">
+        <div class="pkg-top"><span class="pkg-tag">Package 03 · Enterprise</span></div>
+        <h3>Advanced &amp; E-Commerce</h3>
+        <p class="desc">Engineered for dynamic inventories, payment gateways, complex catalogs, and custom full-stack workflows.</p>
+        <div class="price-label">Comprehensive solution</div>
+        <div class="price">Custom <small>Quote</small></div>
+        <ul class="features">
+          <li>Custom shopping cart</li>
+          <li>Razorpay / Stripe / UPI payment integration</li>
+          <li>Automated customer WhatsApp confirmations</li>
+          <li>Inventory management system</li>
+          <li>Ongoing maintenance &amp; support</li>
+        </ul>
+        <a href="#intake" class="btn btn-outline">Discuss Architecture →</a>
+      </article>
+    </div>
+
+    <!-- Advance payment area -->
+    <div class="card advance">
+      <div>
+        <h3>Book Your Project Slot with Advance Token</h3>
+        <p>Lock in your 48-hour delivery sprint slot instantly. We support all major Indian &amp; Global payment channels with 100% encrypted processing.</p>
+        <div class="methods">
+          <span>UPI (GPay / PhonePe / Paytm)</span>
+          <span>Credit &amp; Debit Cards</span>
+          <span>Net Banking</span>
+          <span>International Cards</span>
+        </div>
+      </div>
+      <div class="advance-cta">
+        <a href="https://razorpay.me/@rakshithanagaraj" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Proceed to Payment (Gateway)</a>
+        <a href="#intake" class="btn btn-secondary">Get a Custom Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: TESTIMONIALS ============ -->
+<section class="section" style="background:#0f131d;">
+  <div class="wrap">
+    <div class="testi-head">
+      <div>
+        <span class="eyebrow">Authentic Social Proof</span>
+        <h2 class="h2">Good Work <span class="accent">Speaks for Itself.</span></h2>
+        <p class="lead" style="margin-top:16px;font-size:16px;">Real feedback from founders, doctors, retailers, and entrepreneurs who trusted us with their online presence.</p>
+      </div>
+      <div class="rating"><span class="stars">★★★★★</span> 5.0 / 5.0 Average Rating</div>
+    </div>
+
+    <div class="testi-grid">
+      <article class="card review">
+        <div class="review-top"><span class="stars">★★★★★</span><span class="verified">✓ Verified Client Project</span></div>
+        <p class="quote">“Delivered our clinic website and patient appointment form in just 48 hours. Patients constantly compliment how clean and easy it is on mobile. Super responsive and professional.”</p>
+        <div class="who">
+          <div class="avatar">SV</div>
+          <div><h5>Dr. Sameer Verma</h5><p>Apex Dental Clinic • Healthcare Website</p></div>
+          <span class="result">Delivered in 48 Hours</span>
+        </div>
+      </article>
+
+      <article class="card review">
+        <div class="review-top"><span class="stars">★★★★★</span><span class="verified">✓ Built from Scratch</span></div>
+        <p class="quote">“We needed a vibrant menu and table booking page that matched our aesthetic. He nailed the handcrafted design from scratch without any generic templates. Revenue from online inquiries jumped 40%.”</p>
+        <div class="who">
+          <div class="avatar">AS</div>
+          <div><h5>Ananya Singhania</h5><p>Fine Dining Restaurant • Menu &amp; Booking</p></div>
+          <span class="result">+40% Inquiries</span>
+        </div>
+      </article>
+
+      <article class="card review">
+        <div class="review-top"><span class="stars">★★★★★</span><span class="verified">✓ Verified Client Project</span></div>
+        <p class="quote">“Transparent pricing, starting right from ₹4,999 for our landing page and scaled up cleanly for our multi-project catalog. Excellent communication over WhatsApp.”</p>
+        <div class="who">
+          <div class="avatar">RP</div>
+          <div><h5>Rajesh Patel</h5><p>Vanguard Real Estate Group • Property Showcase</p></div>
+          <span class="result">Direct WhatsApp Sync</span>
+        </div>
+      </article>
+
+      <article class="card review">
+        <div class="review-top"><span class="stars">★★★★★</span><span class="verified">✓ Delivered in 48 Hours</span></div>
+        <p class="quote">“I was skeptical about fast turnaround, but the attention to detail, typography, and speed blew me away. Truly a human-designed site.”</p>
+        <div class="who">
+          <div class="avatar">MK</div>
+          <div><h5>Meera Krishnan</h5><p>E-Commerce Brand • Nordic Studio Apparel</p></div>
+          <span class="result">Bespoke Typography</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: FAQ ============ -->
+<section class="section" style="background:#0f131d;">
+  <div class="wrap">
+    <div class="faq-head">
+      <span class="eyebrow">Got Questions?</span>
+      <h2 class="h2">Questions Before <span class="accent">We Build?</span></h2>
+      <p class="lead" style="margin-top:16px;font-size:16px;">Clear, upfront answers about pricing, delivery, process, and technical details.</p>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-btn" type="button">1. How much does a website cost?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Our Starter Showcase begins at ₹4,999 as a one-time investment. Larger multi-page and e-commerce projects are quoted based on scope, pages, and integrations.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">2. How long does it take to build a website?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Our target is a 48-hour delivery for standard projects. Complex features or custom integrations may take longer, and we confirm the timeline before we start.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">3. What types of websites do you create?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Landing pages, business and clinic websites, restaurant menus with booking, real estate showcases, e-commerce stores, and custom web apps such as portals and booking engines.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">4. Will my website work on mobile phones?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Yes. Every website is designed mobile-first and tested across screen sizes so it looks and works well on phones, tablets, and desktops.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">5. Can I request a custom design for my business?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Yes. We don't use prefabricated themes. Each design is written from scratch around your brand, goals, and customer journey.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">6. How do I start my website project?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Fill in the project intake form above or chat with us on WhatsApp. We review your details and get back to you within a few hours. An advance token locks your delivery slot.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">7. Do I need technical or coding knowledge?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>No. We handle design, development, hosting setup, and launch. You only share your content and feedback.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">8. Can you redesign my existing website?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Yes. We can rebuild an existing site with a modern design, faster performance, and better conversion flow while keeping your important content and URLs.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">9. Do you build websites for only one industry?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>No. We work across retail, healthcare, dining, real estate, education, startups, creators, and professional services.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">10. How can I contact you directly?<span class="chev">▾</span></button>
+        <div class="faq-a"><div>Message us on WhatsApp or email hello@craftstudio.dev. You can also submit the project intake form on this page.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: FINAL CTA + FOOTER ============ -->
+<section class="section final" style="background:#0f131d;">
+  <div class="glow" style="width:800px;height:300px;left:50%;transform:translateX(-50%);top:521px;background:rgba(37,99,235,.14);"></div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <span class="eyebrow">Next Sprints Open Now</span>
+    <h2 class="h2">Turning Ideas <span class="accent">Digital Experiences.</span></h2>
+    <p class="lead">CRAFTSTUDIO delivers bespoke web design and engineering with speed, clarity, and a human touch, from first brief to live launch.</p>
+    <div class="cta-row">
+      <a href="#intake" class="btn btn-primary btn-lg">Fill Project Brief →</a>
+      <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="btn btn-wa btn-lg">💬 Ready to launch? Chat on WhatsApp now</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">CRAFTSTUDIO</div>
+        <p>Bespoke web design and engineering for businesses, brands, and ideas that need to stand out online.</p>
+        <div class="socials">
+          <a href="#" rel="noopener">Instagram</a>
+          <a href="#" rel="noopener">LinkedIn</a>
+          <a href="#" rel="noopener">GitHub</a>
+          <a href="#" rel="noopener">Dribbble</a>
+        </div>
+      </div>
+      <div>
+        <h6>Navigate</h6>
+        <ul>
+          <li><a href="#showcase">Client Work</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#intake">Project Intake</a></li>
+          <li><a href="#faqList">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Contact</h6>
+        <ul>
+          <li><a href="mailto:hello@craftstudio.dev">hello@craftstudio.dev</a></li>
+          <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2025 CRAFTSTUDIO. Handcrafted with passion. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>
+
+<script>
+  // ----- FAQ accordion -----
+  document.querySelectorAll('.faq-item .faq-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ----- Form -> Google Apps Script (Sheets) -----
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJWJPl54YhXmFKZrnic76VXhFshYsdDNtNAx0qr_uhPn0dSAhDDuzHmQ_ENE71C837Yg/exec";
+
+  var form = document.getElementById('intakeForm');
+  var statusEl = document.getElementById('status');
+  var submitBtn = document.getElementById('submitBtn');
+
+  function showSuccess() {
+    statusEl.className = 'status ok';
+    statusEl.textContent = "Thanks! We've received your details and will get back to you within a few hours.";
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Project Enquiry →';
+  }
+
+  function showError() {
+    statusEl.className = 'status err';
+    statusEl.textContent = 'Something went wrong while sending your details. Please try again, or chat with us on WhatsApp.';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Project Enquiry →';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+
+    if (!name || !email || !phone) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Please fill in your name, email, and phone number.';
+      return;
+    }
+
+    statusEl.className = 'status';
+    statusEl.textContent = '';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
